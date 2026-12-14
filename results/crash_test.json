@@ -1,0 +1,56 @@
+[
+ {
+  "width": 2,
+  "killed_after": 1000,
+  "kept": 1000,
+  "nodes": 10000,
+  "edges": 5000,
+  "roots_audited": 5000,
+  "replay_skipped": 10000
+ },
+ {
+  "width": 2,
+  "killed_after": 5000,
+  "kept": 5000,
+  "nodes": 10000,
+  "edges": 5000,
+  "roots_audited": 5000,
+  "replay_skipped": 10000
+ },
+ {
+  "width": 2,
+  "killed_after": 9000,
+  "kept": 9000,
+  "nodes": 10000,
+  "edges": 5000,
+  "roots_audited": 5000,
+  "replay_skipped": 10000
+ },
+ {
+  "width": 5,
+  "killed_after": 1000,
+  "kept": 1000,
+  "nodes": 10000,
+  "edges": 8000,
+  "roots_audited": 2000,
+  "replay_skipped": 10000
+ },
+ {
+  "width": 5,
+  "killed_after": 5000,
+  "kept": 5000,
+  "nodes": 10000,
+  "edges": 8000,
+  "roots_audited": 2000,
+  "replay_skipped": 10000
+ },
+ {
+  "width": 5,
+  "killed_after": 9000,
+  "kept": 9000,
+  "nodes": 10000,
+  "edges": 8000,
+  "roots_audited": 2000,
+  "replay_skipped": 10000
+ }
+]
