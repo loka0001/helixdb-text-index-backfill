@@ -1,5 +1,9 @@
 # Text index after a bulk load in embedded HelixDB
 
+[![ci](https://github.com/loka0001/helixdb-text-index-backfill/actions/workflows/ci.yml/badge.svg)](https://github.com/loka0001/helixdb-text-index-backfill/actions/workflows/ci.yml)
+
+If you bulk-load a graph and then add full-text search, how long until it is searchable, where does the time go, and are the results the same as indexing first? Measured here on an embedded build. An independent study, not affiliated with HelixDB.
+
 Measurements for [HelixDB#1400](https://github.com/HelixDB/helix-db/issues/1400): per-stage timings and bytes read for a text-index backfill, a comparison with building the index before the load, and an exact parity check of the results.
 
 `helix-db` 0.5.0 and `helix-db-embedded` 0.4.0 from PyPI. Real text from the Django 5.1.4 and CPython 3.13.1 documentation, up to 20,000 passages (4.3 MiB). Three rounds per setting in shuffled order, each in a fresh process and database. 4-core Xeon at 2.1 GHz, Linux, Python 3.12.
@@ -92,3 +96,13 @@ python textindex.py --n 20000 --mode online
 ## Also here: resuming a bulk load after a crash
 
 `loader/` holds a single-writer loader that commits a marker node in the same write as each batch, so the marker count tells a restarted process exactly where to continue. `loader/crash_test.py` kills the process right after batch 1, 5 or 9 of 10, for two graph shapes. Every restart kept exactly the acknowledged prefix, passed a full audit of every root, and a replay wrote nothing twice. `results/loader.json` has a batch-size study from the same loader: 1,000 records per write was about twice as fast as 100, and extra payload threads made no difference.
+
+![crash_test.py: after each kill, the restart keeps exactly the acknowledged batches and a replay writes nothing twice](docs/screenshot.png)
+
+## Tests and CI
+
+CI runs `pytest tests` (parity helpers and a small end-to-end run) and `loader/crash_test.py` on every push. The timings above are not re-measured in CI.
+
+## License
+
+[MIT](LICENSE) for this code. The corpus is downloaded from Django and CPython, which keep their own licenses.
